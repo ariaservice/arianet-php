@@ -94,6 +94,48 @@ final class CoreService extends AbstractService
     }
 
     /**
+     * An invoice's lines, each tied to its service
+     *
+     * `GET /billing/invoices/{number}`
+     *
+     * @param string $number
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function getBillingInvoice(string $number, array $options = []): mixed
+    {
+        return $this->send('GET', '/api/v1/billing/invoices/' . self::segment($number), [], null, $options, false);
+    }
+
+    /**
+     * Wallet transactions of a period, with what each was for
+     *
+     * `GET /billing/transactions`
+     *
+     * @param array{'from'?: string, 'to'?: string, 'type'?: string, 'currency'?: string, 'page'?: int, 'per_page'?: int} $query
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function listBillingTransactions(array $query = [], array $options = []): mixed
+    {
+        return $this->send('GET', '/api/v1/billing/transactions', $query, null, $options, false);
+    }
+
+    /**
+     * Spend per service over a period
+     *
+     * `GET /billing/usage`
+     *
+     * @param array{'from'?: string, 'to'?: string, 'group_by'?: string, 'service_id'?: int, 'currency'?: string} $query
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function getBillingUsage(array $query = [], array $options = []): mixed
+    {
+        return $this->send('GET', '/api/v1/billing/usage', $query, null, $options, false);
+    }
+
+    /**
      * List firewalls
      *
      * `GET /firewalls`
