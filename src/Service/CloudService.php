@@ -1391,6 +1391,20 @@ final class CloudService extends AbstractService
     }
 
     /**
+     * Get a server's traffic this period
+     *
+     * `GET /servers/{id}/traffic`
+     *
+     * @param int|string $id
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function getServerTraffic(int|string $id, array $options = []): mixed
+    {
+        return $this->send('GET', '/cloud/v1/servers/' . self::segment($id) . '/traffic', [], null, $options, false);
+    }
+
+    /**
      * List snapshots
      *
      * `GET /snapshots`
