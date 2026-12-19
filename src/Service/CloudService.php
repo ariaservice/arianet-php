@@ -502,6 +502,20 @@ final class CloudService extends AbstractService
     }
 
     /**
+     * List the account's own IPv4 blocks
+     *
+     * `GET /ip-blocks`
+     *
+     * @param array{'page'?: int, 'per_page'?: int} $query
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function listIpBlocks(array $query = [], array $options = []): mixed
+    {
+        return $this->send('GET', '/cloud/v1/ip-blocks', $query, null, $options, false);
+    }
+
+    /**
      * List the account's limits
      *
      * `GET /limits`
@@ -1388,6 +1402,20 @@ final class CloudService extends AbstractService
     public function getServerStorage(int|string $id, array $options = []): mixed
     {
         return $this->send('GET', '/cloud/v1/servers/' . self::segment($id) . '/storage', [], null, $options, false);
+    }
+
+    /**
+     * Get a server's traffic this period
+     *
+     * `GET /servers/{id}/traffic`
+     *
+     * @param int|string $id
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function getServerTraffic(int|string $id, array $options = []): mixed
+    {
+        return $this->send('GET', '/cloud/v1/servers/' . self::segment($id) . '/traffic', [], null, $options, false);
     }
 
     /**
