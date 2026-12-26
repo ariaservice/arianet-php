@@ -488,6 +488,20 @@ final class CloudService extends AbstractService
     }
 
     /**
+     * Import a custom image
+     *
+     * `POST /images`
+     *
+     * @param mixed $body JSON request body (array or object)
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function importImage(mixed $body, array $options = []): mixed
+    {
+        return $this->send('POST', '/cloud/v1/images', [], $body, $options, false);
+    }
+
+    /**
      * List the account's snapshots and backups as catalog images
      *
      * `GET /images/custom`
@@ -499,6 +513,136 @@ final class CloudService extends AbstractService
     public function listCustomImages(array $query = [], array $options = []): mixed
     {
         return $this->send('GET', '/cloud/v1/images/custom', $query, null, $options, false);
+    }
+
+    /**
+     * Get a custom image
+     *
+     * `GET /images/{id}`
+     *
+     * @param int|string $id
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function getCustomImage(int|string $id, array $options = []): mixed
+    {
+        return $this->send('GET', '/cloud/v1/images/' . self::segment($id), [], null, $options, false);
+    }
+
+    /**
+     * Update a custom image
+     *
+     * `PATCH /images/{id}`
+     *
+     * @param int|string $id
+     * @param mixed $body JSON request body (array or object)
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function updateCustomImage(int|string $id, mixed $body, array $options = []): mixed
+    {
+        return $this->send('PATCH', '/cloud/v1/images/' . self::segment($id), [], $body, $options, false);
+    }
+
+    /**
+     * Delete a custom image
+     *
+     * `DELETE /images/{id}`
+     *
+     * @param int|string $id
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function deleteCustomImage(int|string $id, array $options = []): mixed
+    {
+        return $this->send('DELETE', '/cloud/v1/images/' . self::segment($id), [], null, $options, false);
+    }
+
+    /**
+     * Sign a link to copy a custom image to another region
+     *
+     * `POST /images/{id}/actions/export`
+     *
+     * @param int|string $id
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function exportCustomImage(int|string $id, array $options = []): mixed
+    {
+        return $this->send('POST', '/cloud/v1/images/' . self::segment($id) . '/actions/export', [], null, $options, false);
+    }
+
+    /**
+     * Send a custom image to another region's upload ticket
+     *
+     * `POST /images/{id}/actions/push`
+     *
+     * @param int|string $id
+     * @param mixed $body JSON request body (array or object)
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function pushCustomImage(int|string $id, mixed $body, array $options = []): mixed
+    {
+        return $this->send('POST', '/cloud/v1/images/' . self::segment($id) . '/actions/push', [], $body, $options, false);
+    }
+
+    /**
+     * Sign a ticket another region pushes a custom image's file to
+     *
+     * `POST /images/{id}/actions/upload-ticket`
+     *
+     * @param int|string $id
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function createCustomImageUploadTicket(int|string $id, array $options = []): mixed
+    {
+        return $this->send('POST', '/cloud/v1/images/' . self::segment($id) . '/actions/upload-ticket', [], null, $options, false);
+    }
+
+    /**
+     * Where a custom image's upload stands
+     *
+     * `GET /images/{id}/upload`
+     *
+     * @param int|string $id
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function getCustomImageUpload(int|string $id, array $options = []): mixed
+    {
+        return $this->send('GET', '/cloud/v1/images/' . self::segment($id) . '/upload', [], null, $options, false);
+    }
+
+    /**
+     * Send a piece of a custom image's file
+     *
+     * `PUT /images/{id}/upload`
+     *
+     * @param int|string $id
+     * @param mixed $body JSON request body (array or object)
+     * @param array{'offset'?: int} $query
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function uploadCustomImagePiece(int|string $id, mixed $body, array $query = [], array $options = []): mixed
+    {
+        return $this->send('PUT', '/cloud/v1/images/' . self::segment($id) . '/upload', $query, $body, $options, false);
+    }
+
+    /**
+     * List the account's own IPv4 blocks
+     *
+     * `GET /ip-blocks`
+     *
+     * @param array{'page'?: int, 'per_page'?: int} $query
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function listIpBlocks(array $query = [], array $options = []): mixed
+    {
+        return $this->send('GET', '/cloud/v1/ip-blocks', $query, null, $options, false);
     }
 
     /**
@@ -1030,6 +1174,50 @@ final class CloudService extends AbstractService
     }
 
     /**
+     * Download a custom image by its export link
+     *
+     * `GET /public/image-exports/{token}`
+     *
+     * @param string $token
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function downloadImageExport(string $token, array $options = []): mixed
+    {
+        return $this->send('GET', '/cloud/v1/public/image-exports/' . self::segment($token), [], null, $options, false);
+    }
+
+    /**
+     * Where an upload stands, by its ticket
+     *
+     * `GET /public/image-uploads/{token}`
+     *
+     * @param string $token
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function getImageUploadByTicket(string $token, array $options = []): mixed
+    {
+        return $this->send('GET', '/cloud/v1/public/image-uploads/' . self::segment($token), [], null, $options, false);
+    }
+
+    /**
+     * Send a piece of a custom image's file, by its ticket
+     *
+     * `PUT /public/image-uploads/{token}`
+     *
+     * @param string $token
+     * @param mixed $body JSON request body (array or object)
+     * @param array{'offset'?: int} $query
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function uploadImagePieceByTicket(string $token, mixed $body, array $query = [], array $options = []): mixed
+    {
+        return $this->send('PUT', '/cloud/v1/public/image-uploads/' . self::segment($token), $query, $body, $options, false);
+    }
+
+    /**
      * Public price list
      *
      * `GET /public/pricing`
@@ -1320,6 +1508,20 @@ final class CloudService extends AbstractService
     }
 
     /**
+     * Get the guest configuration of a server's own-block addresses
+     *
+     * `GET /servers/{id}/guest-ip-config`
+     *
+     * @param int|string $id
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function getServerGuestIpConfig(int|string $id, array $options = []): mixed
+    {
+        return $this->send('GET', '/cloud/v1/servers/' . self::segment($id) . '/guest-ip-config', [], null, $options, false);
+    }
+
+    /**
      * List a server's IPv4 changes
      *
      * `GET /servers/{id}/ip-changes`
@@ -1388,6 +1590,20 @@ final class CloudService extends AbstractService
     public function getServerStorage(int|string $id, array $options = []): mixed
     {
         return $this->send('GET', '/cloud/v1/servers/' . self::segment($id) . '/storage', [], null, $options, false);
+    }
+
+    /**
+     * Get a server's traffic this period
+     *
+     * `GET /servers/{id}/traffic`
+     *
+     * @param int|string $id
+     * @param array{idempotency_key?: string, headers?: array<string, string>, region?: string} $options
+     * @return mixed The decoded JSON response
+     */
+    public function getServerTraffic(int|string $id, array $options = []): mixed
+    {
+        return $this->send('GET', '/cloud/v1/servers/' . self::segment($id) . '/traffic', [], null, $options, false);
     }
 
     /**
